@@ -11,7 +11,110 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
-## 💪🏽 Exercise
+## � Getting Started
+
+Follow these steps to set up and run the Travel Weather API locally.
+
+### Prerequisites
+
+- Python 3.8 or higher
+- pip (Python package installer)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. **Create a virtual environment (recommended):**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+1. **Start the FastAPI server:**
+   ```bash
+   python main.py
+   ```
+
+2. **Access the API:**
+   - API Documentation: http://localhost:8000/docs (Swagger UI)
+   - Alternative Docs: http://localhost:8000/redoc
+   - Root endpoint redirects to docs: http://localhost:8000/
+
+The server will start on `http://localhost:8000` by default.
+
+### Running Tests
+
+Run the test suite using pytest:
+
+```bash
+pytest test_main.py -v
+```
+
+Or run specific tests:
+```bash
+pytest test_main.py::test_countries -v
+pytest test_main.py::test_cities_spain -v
+```
+
+### API Endpoints
+
+The Travel Weather API provides the following endpoints:
+
+#### GET `/`
+- **Description:** Redirects to the API documentation
+- **Response:** 301 redirect to `/docs`
+
+#### GET `/countries`
+- **Description:** Returns a list of all available countries
+- **Response:** JSON array of country names
+- **Example:** `["England", "France", "Germany", "Italy", "Peru", "Portugal", "Spain"]`
+
+#### GET `/countries/{country}`
+- **Description:** Returns a list of cities for the specified country
+- **Parameters:** 
+  - `country` (string): Country name
+- **Response:** JSON array of city names
+- **Error:** 404 if country not found
+- **Example:** `/countries/Spain` → `["Seville"]`
+
+#### GET `/countries/{country}/{city}/{month}`
+- **Description:** Returns monthly weather data for a specific city
+- **Parameters:**
+  - `country` (string): Country name
+  - `city` (string): City name
+  - `month` (string): Month name (e.g., "January", "February")
+- **Response:** JSON object with high and low temperatures
+- **Error:** 404 if country, city, or month not found
+- **Example:** `/countries/England/London/January` → `{"high": 45, "low": 36}`
+
+### Project Structure
+
+```
+mslearn-advanced-copilot/
+├── main.py                 # FastAPI application
+├── test_main.py           # Test suite
+├── weather.json           # Weather data
+├── requirements.txt       # Python dependencies
+├── pyproject.toml         # Project configuration
+├── .well-known/           # Static files directory
+│   └── openapi.json       # OpenAPI schema
+├── static/                # Additional static files
+├── images/                # Documentation images
+└── README.md             # This file
+```
+
+## �💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
 As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
